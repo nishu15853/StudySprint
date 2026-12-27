@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,820px);font:16px system-ui;color:#192f34;background:#f7f8f3}
+header,section,form,li,nav{display:flex;align-items:center;gap:15px}
+header,section{justify-content:space-between}
+header{padding:26px 0;font-size:21px}
+b{color:#117967;font-size:27px}
+time,footer{font-size:14px;color:#536764}
+section{background:#104b43;color:white;padding:38px;border-radius:24px}
+small{color:#cefc86;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(26px,5vw,44px);margin:10px 0}
+#ring,#percent{display:grid;place-items:center;border-radius:50%;width:116px;aspect-ratio:1;flex:none}
+#percent{background:#104b43;width:84%;font-size:23px}
+form,li{padding:20px;background:white;border:1px solid #dee5df;border-radius:16px;margin:14px 0}
+form{align-items:end}
+label{flex:1;font-size:14px;font-weight:600;min-width:0}
+label:first-child{flex:1.6}
+input,button{font:inherit;border:0;border-radius:10px;padding:12px;cursor:pointer}
+input{display:block;width:100%;border:1px solid #ccd8d3;margin-top:7px;font:16px system-ui;cursor:text}
+button{background:transparent;color:#46605d;font-weight:600}
+button:hover{background:#e5eee7}
+form button,button[aria-pressed=true]{background:#11695b;color:white}
+form button:hover{background:#104b43}
+nav{margin-top:28px;gap:3px;font-size:14px}
+ul{padding:0}
+li input{width:22px;height:22px;margin:0;accent-color:#11695b;cursor:pointer;flex:none}
+li div{flex:1;overflow-wrap:anywhere}
+li small{display:block;letter-spacing:.3px;color:#16735e;margin-bottom:5px}
+input:checked+div span{text-decoration:line-through;color:#687775}
+li button{font-size:14px;padding:8px}
+footer{text-align:center;padding:22px}
+@media(max-width:580px){form{display:grid;grid-template-columns:1fr}section{padding:21px}#ring{width:76px}#percent{font-size:17px}time{font-size:12px}li{padding:12px;gap:7px}}
