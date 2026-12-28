@@ -140,7 +140,7 @@ export function StudyRoomsPage() {
         </h1>
         <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-muted)]">
           Collaborative study rooms, invitation codes, shared syllabi, and task boards require an
-          authenticated StudyOS account backed by MongoDB.
+          authenticated StudySprint account backed by MongoDB.
         </p>
         <Button
           className="mt-6"

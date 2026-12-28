@@ -79,9 +79,9 @@ export function createErrorHandler(isProduction: boolean) {
 
     // Log internal errors without exposing sensitive payloads or tokens
     if (!isProduction) {
-      console.error('[StudyOS Error]', err instanceof Error ? err.message : 'Unknown error');
+      console.error('[StudySprint Error]', err instanceof Error ? err.message : 'Unknown error');
     } else {
-      console.error('[StudyOS Error] Unhandled internal server error.');
+      console.error('[StudySprint Error] Unhandled internal server error.');
     }
 
     res.status(500).json({

@@ -13,7 +13,7 @@ export function LandingFooter() {
   return (
     <footer className="border-t border-[#E9E5F5] bg-[#FAF9FF]">
       <div className="mx-auto flex max-w-[1220px] flex-col items-center justify-between gap-5 px-5 py-7 sm:px-8 md:flex-row">
-        <a href="#top" aria-label="StudyOS Home" className="shrink-0">
+        <a href="#top" aria-label="StudySprint Home" className="shrink-0">
           <BrandLogo />
         </a>
 

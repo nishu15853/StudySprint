@@ -1,8 +1,8 @@
-# StudyOS
+# StudySprint
 
 **Your entire academic life, organized.**
 
-StudyOS is an open-source collaborative academic productivity platform designed for university students to manage subjects, syllabus revision, tasks, notes, examinations, study sessions, and academic progress in one calm workspace.
+StudySprint is an open-source collaborative academic productivity platform designed for university students to manage subjects, syllabus revision, tasks, notes, examinations, study sessions, and academic progress in one calm workspace.
 
 Built for **Script Winter of Code (SWOC)**, evolved from the original **StudySprint** prototype (preserved intact inside [`legacy/`](./legacy/)).
 

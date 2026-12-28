@@ -55,7 +55,7 @@ export function LandingHeader() {
         {/* Left: Brand */}
         <a
           href="#top"
-          aria-label="StudyOS Home"
+          aria-label="StudySprint Home"
           className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-[#6C35EE]"
         >
           <BrandLogo />

@@ -135,9 +135,9 @@ export const ROADMAP_PHASES = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'free',
-    question: 'Is StudyOS free?',
+    question: 'Is StudySprint free?',
     answer:
-      'Yes. StudyOS is a free, open-source academic productivity platform licensed under the MIT License for university students and Script Winter of Code (SWOC) contributors.',
+      'Yes. StudySprint is a free, open-source academic productivity platform licensed under the MIT License for university students and Script Winter of Code (SWOC) contributors.',
   },
   {
     id: 'storage',
@@ -147,7 +147,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'no-account',
-    question: 'Can I use StudyOS without creating an account?',
+    question: 'Can I use StudySprint without creating an account?',
     answer:
       'Yes, partially. You can choose Continue in Guest Mode on the login page to use local-only subjects, syllabus import, and the quick revision tracker (preserving any legacy studySprint.v1 records). Collaborative Study Rooms, profile sync, and MongoDB-backed productivity modules require an account.',
   },
@@ -155,7 +155,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'contribute',
     question: 'How can I contribute?',
     answer:
-      'StudyOS welcomes student contributors of all levels for SWOC. Review CONTRIBUTING.md, ISSUES.md, docs/ARCHITECTURE.md, and PROJECT_AUDIT.md in the repository for setup steps, architecture notes, and open enhancement ideas.',
+      'StudySprint welcomes student contributors of all levels for SWOC. Review CONTRIBUTING.md, ISSUES.md, docs/ARCHITECTURE.md, and PROJECT_AUDIT.md in the repository for setup steps, architecture notes, and open enhancement ideas.',
   },
   {
     id: 'ai-features',

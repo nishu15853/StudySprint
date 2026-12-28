@@ -1,6 +1,6 @@
 # Security Policy
 
-Thank you for helping keep **StudyOS** and its users safe.
+Thank you for helping keep **StudySprint** and its users safe.
 
 ## Supported Versions
 

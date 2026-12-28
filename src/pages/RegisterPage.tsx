@@ -85,7 +85,7 @@ export function RegisterPage() {
   return (
     <AuthLayout
       title="Create your account"
-      subtitle="Start with a fresh, isolated StudyOS account backed by secure cookie sessions."
+      subtitle="Start with a fresh, isolated StudySprint account backed by secure cookie sessions."
       footer={
         <>
           Already have an account?{' '}

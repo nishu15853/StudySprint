@@ -1,14 +1,14 @@
-# StudyOS — Project Audit Report
+# StudySprint — Project Audit Report
 
 **Audit date:** 2026-12-28  
-**Repository:** StudySprint (upgraded to StudyOS, original prototype preserved in `legacy/`)  
+**Repository:** StudySprint (original prototype preserved in `legacy/`)  
 **Target program:** Script Winter of Code (SWOC)
 
 ---
 
 ## 1. Project Overview
 
-StudyOS (**From syllabus to study plan.**) is a full-stack, open-source academic productivity platform built with React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, Express 4, MongoDB/Mongoose 8, Zod, Argon2id, and HttpOnly cookie sessions. It combines:
+StudySprint (**From syllabus to study plan.**) is a full-stack, open-source academic productivity platform built with React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, Express 4, MongoDB/Mongoose 8, Zod, Argon2id, and HttpOnly cookie sessions. It combines:
 
 - **Smart Syllabus Import** (client-side PDF.js extraction up to 10 MB + rule-based parser + editable 3-step preview)
 - **Collaborative Study Rooms** (private rooms, cryptographic invite codes, shared decoupled syllabi, 3-column Kanban tasks, safe HTTP/HTTPS resources, activity log)

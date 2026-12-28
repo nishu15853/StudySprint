@@ -1,9 +1,9 @@
 {
-  "name": "studyos-server",
+  "name": "studysprint-server",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Backend API and authentication server for StudyOS.",
+  "description": "Backend API and authentication server for StudySprint.",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.build.json",

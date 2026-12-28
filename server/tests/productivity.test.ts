@@ -40,7 +40,7 @@ async function registerUser(name: string, email: string) {
   };
 }
 
-describe('StudyOS Phase 5 Personal Productivity API', () => {
+describe('StudySprint Phase 5 Personal Productivity API', () => {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create({
       instance: { launchTimeout: 30_000 },

@@ -275,7 +275,7 @@ export function loadStudyOSStateForScope(scope: string): LoadResult {
           true,
         ),
         storageAvailable: true,
-        errorMessage: 'Saved StudyOS data was invalid and could not be loaded. Showing safe defaults.',
+        errorMessage: 'Saved StudySprint data was invalid and could not be loaded. Showing safe defaults.',
       };
     }
     return {

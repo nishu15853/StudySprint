@@ -49,7 +49,7 @@ export function SettingsPage() {
   const handleClearTopics = () => {
     if (
       window.confirm(
-        'Clear all revision topics from StudyOS? Original legacy studySprint.v1 data (if any) will NOT be deleted.',
+        'Clear all revision topics from StudySprint? Original legacy studySprint.v1 data (if any) will NOT be deleted.',
       )
     ) {
       clearRevisionTopics();
@@ -148,8 +148,8 @@ export function SettingsPage() {
                 {legacyPresent ? `Detected (${legacyCount} valid topic${legacyCount === 1 ? '' : 's'})` : 'Not found in this browser'}
               </p>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                StudyOS copies valid records from the legacy key into {STORAGE_KEYS.studyOS} on
-                first launch and never deletes or overwrites your original StudySprint data.
+                StudySprint copies valid records from the legacy key into {STORAGE_KEYS.studyOS} on
+                first launch and never deletes or overwrites your original legacy data.
               </p>
             </div>
           </div>
@@ -174,10 +174,10 @@ export function SettingsPage() {
 
           <div className="flex flex-col justify-between gap-3 rounded-xl border border-rose-500/25 bg-rose-500/5 p-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-medium text-[var(--text-main)]">Clear StudyOS revision topics</p>
+              <p className="font-medium text-[var(--text-main)]">Clear StudySprint revision topics</p>
               <p className="text-xs text-[var(--text-muted)]">
                 Removes {state.revisionTopics.length} revision topic
-                {state.revisionTopics.length === 1 ? '' : 's'} from StudyOS only.
+                {state.revisionTopics.length === 1 ? '' : 's'} from StudySprint only.
               </p>
             </div>
             <Button

@@ -3,6 +3,6 @@
  * Update `githubRepoUrl` here if the final repository name or owner changes.
  */
 export const SITE_CONFIG = {
-  name: 'StudyOS',
+  name: 'StudySprint',
   githubRepoUrl: 'https://github.com/nishu15853/StudySprint',
 } as const;

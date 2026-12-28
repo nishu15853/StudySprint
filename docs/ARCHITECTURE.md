@@ -1,6 +1,6 @@
-# StudyOS Proposed Data Architecture (Phase 3+)
+# StudySprint Proposed Data Architecture (Phase 3+)
 
-This document outlines the planned MongoDB/Mongoose entity relationships for StudyOS once academic modules move from local-first Phase 1 previews to database-backed synchronization and collaborative study rooms.
+This document outlines the planned MongoDB/Mongoose entity relationships for StudySprint once academic modules move from local-first Phase 1 previews to database-backed synchronization and collaborative study rooms.
 
 > **Current status (Phase 2):** Only `User` and `sessions` collections are implemented in MongoDB. All entities below are proposed designs for upcoming contributor phases.
 

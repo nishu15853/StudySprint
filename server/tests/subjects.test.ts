@@ -30,7 +30,7 @@ async function registerAndLogin(name: string, email: string) {
   };
 }
 
-describe('StudyOS Subjects & Syllabus API', () => {
+describe('StudySprint Subjects & Syllabus API', () => {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create({
       instance: {

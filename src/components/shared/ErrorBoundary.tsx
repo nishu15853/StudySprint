@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
           </div>
           <h1 className="mt-4 text-2xl font-bold">Something went wrong</h1>
           <p className="mt-2 max-w-md text-sm text-[var(--text-muted)]">
-            StudyOS ran into an unexpected display error. Your saved account and study data are
+            StudySprint ran into an unexpected display error. Your saved account and study data are
             safe — reload the page to continue.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

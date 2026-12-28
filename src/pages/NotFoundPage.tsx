@@ -11,7 +11,7 @@ export function NotFoundPage() {
       </p>
       <h1 className="mt-2 text-3xl font-bold text-[var(--text-main)]">Page not found</h1>
       <p className="mt-2 max-w-sm text-sm text-[var(--text-muted)]">
-        That route does not exist inside StudyOS. Head back to the landing page or open your
+        That route does not exist inside StudySprint. Head back to the landing page or open your
         workspace dashboard.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

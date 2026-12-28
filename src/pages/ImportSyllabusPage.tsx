@@ -174,7 +174,7 @@ export function ImportSyllabusPage() {
         setPdfBytes(null);
         setPdfPageCount(0);
         setOcrWarning(
-          `Extracted almost no text from "${file.name}" (${result.pageCount} page${result.pageCount === 1 ? '' : 's'}). This PDF appears to contain scanned images and requires OCR before StudyOS can parse it. Paste the syllabus text manually instead.`,
+          `Extracted almost no text from "${file.name}" (${result.pageCount} page${result.pageCount === 1 ? '' : 's'}). This PDF appears to contain scanned images and requires OCR before StudySprint can parse it. Paste the syllabus text manually instead.`,
         );
         return;
       }

@@ -37,7 +37,7 @@ async function registerUser(name: string, email: string) {
   };
 }
 
-describe('StudyOS Collaborative Study Rooms API (3-account isolation)', () => {
+describe('StudySprint Collaborative Study Rooms API (3-account isolation)', () => {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create({
       instance: { launchTimeout: 30_000 },

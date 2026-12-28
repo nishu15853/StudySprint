@@ -45,7 +45,7 @@ async function ensureCsrfToken(): Promise<string> {
   if (!response.ok) {
     throw new ApiError(
       response.status,
-      'Could not connect to the StudyOS server. Check that the backend and MongoDB are running.',
+      'Could not connect to the StudySprint server. Check that the backend and MongoDB are running.',
       'CSRF_FETCH_FAILED',
     );
   }
@@ -88,7 +88,7 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   } catch {
     throw new ApiError(
       0,
-      'Network error. Make sure the StudyOS backend server is running on port 5000.',
+      'Network error. Make sure the StudySprint backend server is running on port 5000.',
       'NETWORK_ERROR',
     );
   }

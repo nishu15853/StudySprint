@@ -18,7 +18,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
       />
 
       <header className="relative z-10 mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" aria-label="Back to StudyOS home" className="rounded-lg">
+        <Link to="/" aria-label="Back to StudySprint home" className="rounded-lg">
           <BrandLogo />
         </Link>
       </header>

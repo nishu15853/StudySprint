@@ -1,6 +1,6 @@
-# Contributing to StudyOS
+# Contributing to StudySprint
 
-Thank you for contributing to **StudyOS** (part of Script Winter of Code / SWOC)! This guide covers local setup, project architecture, coding conventions, testing, and pull request guidelines.
+Thank you for contributing to **StudySprint** (part of Script Winter of Code / SWOC)! This guide covers local setup, project architecture, coding conventions, testing, and pull request guidelines.
 
 ---
 
@@ -21,7 +21,7 @@ git switch -c feat/short-description
 
 ## 2. Architecture Overview
 
-StudyOS is a full-stack TypeScript monorepo with a React frontend at the repository root and an Express/MongoDB backend inside `server/`.
+StudySprint is a full-stack TypeScript monorepo with a React frontend at the repository root and an Express/MongoDB backend inside `server/`.
 
 | Layer | Technologies | Key directories |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ Use consistent origins (`http://localhost:5173` matching `CLIENT_URL` in `server
 ## 5. Coding Conventions
 
 - **Strict TypeScript:** Avoid `any`, keep exported APIs and DTOs explicitly typed, and fix unused variables/imports.
-- **Light-mode baseline & CSS variables:** StudyOS currently ships in **light mode only** (`color-scheme: light`). Reuse the `:root` CSS variables in `src/styles/index.css` so dark mode can be implemented cleanly in a dedicated issue.
+- **Light-mode baseline & CSS variables:** StudySprint currently ships in **light mode only** (`color-scheme: light`). Reuse the `:root` CSS variables in `src/styles/index.css` so dark mode can be implemented cleanly in a dedicated issue.
 - **Centralized config:** Place shared public constants (such as the repository URL) in `src/config/site.ts` instead of duplicating literals across components.
 - **Safe date handling:** Use helpers in `src/utils/date.ts` (`formatShortDate`, `daysUntil`, `toLocalDateKey`, `relativeDateFromNow`) so date-only strings (`YYYY-MM-DD`) never shift across timezones or DST transitions.
 - **Security & validation:**

@@ -26,11 +26,11 @@ export async function connectDatabase(mongoUri: string): Promise<typeof mongoose
   mongoose.set('strictQuery', true);
 
   mongoose.connection.on('error', () => {
-    console.error('[StudyOS DB] MongoDB connection error occurred.');
+    console.error('[StudySprint DB] MongoDB connection error occurred.');
   });
 
   mongoose.connection.on('disconnected', () => {
-    console.warn('[StudyOS DB] MongoDB disconnected.');
+    console.warn('[StudySprint DB] MongoDB disconnected.');
   });
 
   const conn = await mongoose.connect(mongoUri, {
@@ -38,13 +38,13 @@ export async function connectDatabase(mongoUri: string): Promise<typeof mongoose
     autoIndex: true,
   });
 
-  console.log('[StudyOS DB] MongoDB connection established.');
+  console.log('[StudySprint DB] MongoDB connection established.');
   return conn;
 }
 
 export async function disconnectDatabase(): Promise<void> {
   if (mongoose.connection.readyState !== 0) {
     await mongoose.disconnect();
-    console.log('[StudyOS DB] MongoDB connection closed cleanly.');
+    console.log('[StudySprint DB] MongoDB connection closed cleanly.');
   }
 }

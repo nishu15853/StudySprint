@@ -15,7 +15,7 @@ async function bootstrap(): Promise<void> {
     await connectDatabase(env.MONGODB_URI);
   } catch {
     console.error(
-      '[StudyOS DB] Could not connect to MongoDB. Check that MongoDB is running or verify MONGODB_URI in server/.env.',
+      '[StudySprint DB] Could not connect to MongoDB. Check that MongoDB is running or verify MONGODB_URI in server/.env.',
     );
     process.exit(1);
   }
@@ -24,7 +24,7 @@ async function bootstrap(): Promise<void> {
 
   const server = app.listen(env.PORT, () => {
     console.log(
-      `[StudyOS API] Listening on http://localhost:${env.PORT} (${env.NODE_ENV}) — allowing origin ${env.CLIENT_URL}`,
+      `[StudySprint API] Listening on http://localhost:${env.PORT} (${env.NODE_ENV}) — allowing origin ${env.CLIENT_URL}`,
     );
   });
 
@@ -32,13 +32,13 @@ async function bootstrap(): Promise<void> {
   const shutdown = (signal: string) => {
     if (shuttingDown) return;
     shuttingDown = true;
-    console.log(`[StudyOS API] Received ${signal}. Shutting down gracefully...`);
+    console.log(`[StudySprint API] Received ${signal}. Shutting down gracefully...`);
     server.close(async () => {
       try {
         await disconnectDatabase();
         process.exit(0);
       } catch {
-        console.error('[StudyOS API] Error during shutdown.');
+        console.error('[StudySprint API] Error during shutdown.');
         process.exit(1);
       }
     });

@@ -27,7 +27,7 @@ function extractSessionCookieId(setCookieHeader: string[] | string | undefined):
   return match ? match[1] : null;
 }
 
-describe('StudyOS Authentication & Profile API', () => {
+describe('StudySprint Authentication & Profile API', () => {
   beforeAll(async () => {
     mongod = await MongoMemoryServer.create({
       instance: {

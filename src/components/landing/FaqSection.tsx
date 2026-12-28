@@ -5,9 +5,9 @@ import { cn } from '@/utils/cn';
 const FAQ_ITEMS = [
   {
     id: 'free',
-    question: 'Is StudyOS free?',
+    question: 'Is StudySprint free?',
     answer:
-      'Yes. StudyOS is completely free and open source for students to use without paid subscriptions.',
+      'Yes. StudySprint is completely free and open source for students to use without paid subscriptions.',
   },
   {
     id: 'storage',
@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   },
   {
     id: 'no-account',
-    question: 'Can I use StudyOS without creating an account?',
+    question: 'Can I use StudySprint without creating an account?',
     answer:
       'Yes. Click Explore demo to try the workspace locally right away. Creating an account lets you sync across devices and join collaborative study rooms.',
   },

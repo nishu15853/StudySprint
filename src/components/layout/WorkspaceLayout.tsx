@@ -299,7 +299,7 @@ export function WorkspaceLayout() {
             collapsed ? 'justify-center' : 'justify-between',
           )}
         >
-          <Link to="/" aria-label="StudyOS Home" className="rounded-lg">
+          <Link to="/" aria-label="StudySprint Home" className="rounded-lg">
             <BrandLogo compact={collapsed} />
           </Link>
           {!collapsed && (
@@ -351,7 +351,7 @@ export function WorkspaceLayout() {
           />
           <aside className="relative flex h-full w-[min(17.5rem,82dvw)] flex-col border-r border-[var(--border-color)] bg-[var(--surface-card)] shadow-2xl">
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-4">
-              <Link to="/" onClick={() => setMobileOpen(false)} aria-label="StudyOS Home">
+              <Link to="/" onClick={() => setMobileOpen(false)} aria-label="StudySprint Home">
                 <BrandLogo />
               </Link>
               <button

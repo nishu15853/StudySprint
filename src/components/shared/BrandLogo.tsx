@@ -29,8 +29,8 @@ export function BrandLogo({ compact = false, className }: BrandLogoProps) {
         <circle cx="25.5" cy="10.5" r="3" fill="#10B981" stroke="#6C5CE7" strokeWidth="1.5" />
       </svg>
       {!compact && (
-        <span className="font-[var(--font-display)] text-[17px] font-bold tracking-tight text-[var(--text-main)]">
-          Study<span className="text-[#6C5CE7]">OS</span>
+        <span className="font-[var(--font-display)] text-[17px] font-bold tracking-tight text-[#171735]">
+          Study<span className="text-[#6C5CE7]">Sprint</span>
         </span>
       )}
     </span>

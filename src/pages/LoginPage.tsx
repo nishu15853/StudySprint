@@ -60,7 +60,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Welcome back"
-      subtitle="Sign in with your StudyOS account to access your profile and isolated workspace."
+      subtitle="Sign in with your StudySprint account to access your profile and isolated workspace."
       footer={
         <>
           Don’t have an account?{' '}
