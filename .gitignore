@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+server/node_modules
+
+# Builds
+dist
+dist-ssr
+server/dist
+*.local
+
+# Environment & credentials
+.env
+.env.*
+server/.env
+server/.env.*
+!.env.example
+!server/.env.example
+*.pem
+*.key
+
+# Testing & OS
+coverage
+server/coverage
+.DS_Store
+Thumbs.db

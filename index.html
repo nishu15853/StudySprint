@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudySprint • Revision planner</title>
-<link rel="stylesheet" href="style.css">
-<header><strong><b>✳</b> StudySprint</strong><time></time></header>
-<main>
-<section><div><small>REVISION PLANNER</small><h1>Your study list</h1><span id="summary"></span></div><div id="ring"><strong id="percent"></strong></div></section>
-<form>
-<label>Topic<input required maxlength="90" placeholder="e.g. Prim’s algorithm"></label>
-<label>Subject<input required maxlength="40" placeholder="e.g. DAA"></label>
-<button>+ Add topic</button></form>
-<nav aria-label="Filter topics"><button>All</button><button>To revise</button><button>Completed</button></nav>
-<p id="notice" role="status"></p>
-<ul></ul>
-<footer>Saved in this browser only</footer>
-</main><script src="app.js"></script></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="StudyOS — From syllabus to study plan. An open-source academic workspace for smart syllabus import, collaborative study rooms, and progress tracking."
+    />
+    <meta name="theme-color" content="#6C5CE7" />
+    <title>StudyOS — From syllabus to study plan.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
