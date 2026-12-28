@@ -14,7 +14,7 @@ const nullableId = z.union([z.string().trim().min(1).max(80), z.null()]).optiona
 
 export const createPersonalTaskSchema = z
   .object({
-    title: z.string({ required_error: 'Task title is required' }).trim().min(1).max(160),
+    title: z.string({ error: 'Task title is required' }).trim().min(1).max(160),
     description: z.string().trim().max(1000).optional().default(''),
     subjectId: nullableId.default(null),
     topicId: nullableId.default(null),
@@ -49,7 +49,7 @@ export const examTypeSchema = z.enum([
 
 export const createExamSchema = z
   .object({
-    name: z.string({ required_error: 'Examination name is required' }).trim().min(1).max(140),
+    name: z.string({ error: 'Examination name is required' }).trim().min(1).max(140),
     subjectId: nullableId.default(null),
     type: examTypeSchema.optional().default('mid_semester'),
     date: localDateSchema,
@@ -89,7 +89,7 @@ export const updateExamSchema = z
 
 export const createNoteSchema = z
   .object({
-    title: z.string({ required_error: 'Note title is required' }).trim().min(1).max(160),
+    title: z.string({ error: 'Note title is required' }).trim().min(1).max(160),
     content: z.string().max(50000).optional().default(''),
     subjectId: nullableId.default(null),
     unitId: nullableId.default(null),
@@ -117,8 +117,8 @@ export const createFocusSessionSchema = z
     clientSessionId: z.string().trim().min(4).max(100),
     subjectId: nullableId.default(null),
     taskId: nullableId.default(null),
-    startedAt: z.string().datetime({ offset: true }).or(z.string().min(1)),
-    endedAt: z.string().datetime({ offset: true }).or(z.string().min(1)),
+    startedAt: z.iso.datetime({ offset: true }).or(z.string().min(1)),
+    endedAt: z.iso.datetime({ offset: true }).or(z.string().min(1)),
     focusedSeconds: z.coerce.number().int().min(1).max(60 * 60 * 12),
     plannedSeconds: z.coerce.number().int().min(1).max(60 * 60 * 12),
   })

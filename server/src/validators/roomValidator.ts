@@ -6,7 +6,7 @@ const hexColorSchema = z
   .regex(/^#[0-9a-fA-F]{6}$/, 'Color must be a valid 6-digit hex code');
 
 const httpUrlSchema = z
-  .string({ required_error: 'Resource URL is required' })
+  .string({ error: 'Resource URL is required' })
   .trim()
   .max(1000, 'URL cannot exceed 1000 characters')
   .refine((val) => {
@@ -30,7 +30,7 @@ const optionalDueDateSchema = z
 export const createRoomSchema = z
   .object({
     name: z
-      .string({ required_error: 'Room name is required' })
+      .string({ error: 'Room name is required' })
       .trim()
       .min(2, 'Room name must be at least 2 characters')
       .max(100, 'Room name cannot exceed 100 characters'),
@@ -61,7 +61,7 @@ export const updateRoomSchema = z
 export const joinRoomSchema = z
   .object({
     inviteCode: z
-      .string({ required_error: 'Invitation code is required' })
+      .string({ error: 'Invitation code is required' })
       .trim()
       .toUpperCase()
       .min(4, 'Invitation code is too short')
@@ -72,7 +72,7 @@ export const joinRoomSchema = z
 export const createSharedTaskSchema = z
   .object({
     title: z
-      .string({ required_error: 'Task title is required' })
+      .string({ error: 'Task title is required' })
       .trim()
       .min(1, 'Task title is required')
       .max(160, 'Task title cannot exceed 160 characters'),
@@ -105,7 +105,7 @@ export const updateSharedTaskSchema = z
 export const createResourceSchema = z
   .object({
     title: z
-      .string({ required_error: 'Resource title is required' })
+      .string({ error: 'Resource title is required' })
       .trim()
       .min(1, 'Resource title is required')
       .max(140, 'Resource title cannot exceed 140 characters'),
@@ -121,7 +121,7 @@ export const createResourceSchema = z
 
 export const shareSyllabusSchema = z
   .object({
-    subjectId: z.string({ required_error: 'Select a subject to share' }).trim().min(1),
+    subjectId: z.string({ error: 'Select a subject to share' }).trim().min(1),
   })
   .strict();
 

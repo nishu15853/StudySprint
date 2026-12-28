@@ -24,7 +24,7 @@ export const topicInputSchema = z
   .object({
     id: z.string().trim().min(1).max(80).optional(),
     title: z
-      .string({ required_error: 'Topic title is required' })
+      .string({ error: 'Topic title is required' })
       .trim()
       .min(1, 'Topic title cannot be empty')
       .max(240, 'Topic title cannot exceed 240 characters'),
@@ -44,7 +44,7 @@ export const unitInputSchema = z
     id: z.string().trim().min(1).max(80).optional(),
     number: z.string().trim().min(1).max(24).optional().default('1'),
     title: z
-      .string({ required_error: 'Unit title is required' })
+      .string({ error: 'Unit title is required' })
       .trim()
       .min(1, 'Unit title cannot be empty')
       .max(220, 'Unit title cannot exceed 220 characters'),
@@ -60,7 +60,7 @@ export const unitInputSchema = z
 export const createSubjectSchema = z
   .object({
     name: z
-      .string({ required_error: 'Subject name is required' })
+      .string({ error: 'Subject name is required' })
       .trim()
       .min(1, 'Subject name is required')
       .max(160, 'Subject name cannot exceed 160 characters'),
@@ -132,7 +132,7 @@ export const createUnitSchema = z
   .object({
     number: z.string().trim().min(1).max(24).optional(),
     title: z
-      .string({ required_error: 'Unit title is required' })
+      .string({ error: 'Unit title is required' })
       .trim()
       .min(1, 'Unit title cannot be empty')
       .max(220, 'Unit title cannot exceed 220 characters'),
@@ -156,7 +156,7 @@ export const updateUnitSchema = z
 export const createTopicSchema = z
   .object({
     title: z
-      .string({ required_error: 'Topic title is required' })
+      .string({ error: 'Topic title is required' })
       .trim()
       .min(1, 'Topic title cannot be empty')
       .max(240, 'Topic title cannot exceed 240 characters'),

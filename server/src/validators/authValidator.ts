@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
 const emailField = z
-  .string({ required_error: 'Email is required' })
+  .string({ error: 'Email is required' })
   .trim()
   .toLowerCase()
   .min(1, 'Email is required')
   .max(254, 'Email cannot exceed 254 characters')
-  .email('Enter a valid email address');
+  .pipe(z.email('Enter a valid email address'));
 
 const passwordField = z
-  .string({ required_error: 'Password is required' })
+  .string({ error: 'Password is required' })
   .min(8, 'Password must be at least 8 characters long')
   .max(128, 'Password cannot exceed 128 characters')
   .refine((val) => /[a-z]/.test(val), 'Password must include a lowercase letter')
@@ -45,7 +45,7 @@ const optionalAvatarUrl = z
 export const registerSchema = z
   .object({
     name: z
-      .string({ required_error: 'Full name is required' })
+      .string({ error: 'Full name is required' })
       .trim()
       .min(2, 'Name must be at least 2 characters long')
       .max(80, 'Name cannot exceed 80 characters'),
@@ -58,7 +58,7 @@ export const loginSchema = z
   .object({
     email: emailField,
     password: z
-      .string({ required_error: 'Password is required' })
+      .string({ error: 'Password is required' })
       .min(1, 'Password is required')
       .max(128, 'Password cannot exceed 128 characters'),
   })

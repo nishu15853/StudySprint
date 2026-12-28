@@ -21,14 +21,14 @@ Built for **Script Winter of Code (SWOC)**, evolved from the original **StudySpr
 | **Personal Tasks, Exams, Notes & Focus Timer (Phase 5)** | Available | MongoDB-backed personal tasks (`All`/`Today`/`Upcoming`/`Overdue`/`Completed`/`Assigned to Me` linked live to Study Rooms), examinations with local-date countdowns & real syllabus-unit preparation progress, private plain-text notes (tags, pinning, grid/list, unsaved warnings), timestamp-based Pomodoro timer (deduplicated focus sessions), real analytics with lazy-loaded Recharts/PDF.js bundles |
 | **Resources Library (Personal)** | Future SWOC | Collaborative room resources are live in Study Rooms; personal resource library planned |
 
-See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the proposed MongoDB schema and entity relationship diagram for upcoming modules.
+See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the MongoDB schema and entity relationship diagram, and [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for single-service Render deployment instructions.
 
 ---
 
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, React Router 7, Lucide React, Recharts 3, Framer Motion 12
-- **Backend:** Node.js, Express 4, TypeScript, MongoDB, Mongoose 8, Zod, Argon2id (`argon2`), `express-session` + `connect-mongo`, Helmet, CORS, `express-rate-limit`
+- **Backend:** Node.js, Express 4, TypeScript, MongoDB, Mongoose 9, Zod 4, Argon2id (`argon2`), `express-session` + `connect-mongo`, Helmet, CORS, `express-rate-limit`
 - **Testing:** Vitest, Supertest, `mongodb-memory-server` (isolated temporary test DB)
 
 ---
@@ -222,6 +222,31 @@ Reserved for open-source contributors after Phase 4:
 ├── LICENSE
 └── SECURITY.md
 ```
+
+---
+
+## Deploying on Render (Single Web Service)
+
+StudySprint runs as a single Node.js web service on Render: Express binds to `0.0.0.0:$PORT`, serves the built React app from `dist/` with React Router SPA fallback, and serves all `/api/*` routes from the same origin.
+
+| Setting | Value |
+| --- | --- |
+| **Runtime** | `Node` |
+| **Branch** | `main` |
+| **Root Directory** | *(blank — repository root)* |
+| **Build Command** | `npm ci --include=dev && npm --prefix server ci --include=dev && npm run build` |
+| **Start Command** | `npm --prefix server start` |
+| **Health Check Path** | `/api/health` |
+
+Set these environment variables in **Render → Environment** (or deploy via [`render.yaml`](./render.yaml)):
+
+- `NODE_ENV=production`
+- `MONGODB_URI` *(MongoDB Atlas connection string)*
+- `SESSION_SECRET` *(cryptographically random string, 32+ characters)*
+- `CLIENT_URL` *(exact HTTPS service URL with no trailing slash; falls back to `RENDER_EXTERNAL_URL` if unset)*
+- `PORT` *(injected automatically by Render)*
+
+See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for reverse-proxy cookie/CSRF details, MongoDB Atlas network access notes, and caching headers.
 
 ---
 

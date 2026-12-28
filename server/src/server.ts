@@ -22,9 +22,10 @@ async function bootstrap(): Promise<void> {
 
   const app = createApp({ env, mongoUri: env.MONGODB_URI });
 
-  const server = app.listen(env.PORT, () => {
+  const HOST = '0.0.0.0';
+  const server = app.listen(env.PORT, HOST, () => {
     console.log(
-      `[StudySprint API] Listening on http://localhost:${env.PORT} (${env.NODE_ENV}) — allowing origin ${env.CLIENT_URL}`,
+      `[StudySprint API] Listening on http://${HOST}:${env.PORT} (${env.NODE_ENV}) — allowing origin ${env.CLIENT_URL}`,
     );
   });
 

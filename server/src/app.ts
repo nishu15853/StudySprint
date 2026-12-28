@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import MongoStore from 'connect-mongo';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -25,9 +28,19 @@ export interface CreateAppOptions {
   env: AppEnv;
   mongoUri: string;
   enableRateLimit?: boolean;
+  /** Optional override for built frontend directory (defaults to ../../dist in production). */
+  clientDistPath?: string;
 }
 
-export function createApp({ env, mongoUri, enableRateLimit }: CreateAppOptions): Express {
+const DEFAULT_CLIENT_DIST = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../dist',
+);
+
+const STATIC_ASSET_EXT_REGEX = /\.[a-z0-9]{1,8}$/i;
+
+export function createApp(options: CreateAppOptions): Express {
+  const { env, mongoUri, enableRateLimit } = options;
   const app = express();
   const isProduction = env.NODE_ENV === 'production';
 
@@ -118,8 +131,47 @@ export function createApp({ env, mongoUri, enableRateLimit }: CreateAppOptions):
   app.use('/api/focus', createFocusRouter());
   app.use('/api/analytics', createAnalyticsRouter());
 
-  // 404 & centralized error handler
+  // 404 for unknown API routes (always JSON, never SPA HTML)
   app.use('/api', notFoundHandler);
+
+  // Serve built React SPA from the same origin in production (or when explicitly provided)
+  const resolvedDist = options.clientDistPath ?? (isProduction ? DEFAULT_CLIENT_DIST : null);
+  if (resolvedDist) {
+    const indexHtmlPath = path.join(resolvedDist, 'index.html');
+    if (fs.existsSync(indexHtmlPath)) {
+      app.use(
+        express.static(resolvedDist, {
+          index: false,
+          setHeaders(res, filePath) {
+            if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+              res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            } else if (path.basename(filePath) === 'index.html') {
+              res.setHeader('Cache-Control', 'no-cache');
+            }
+          },
+        }),
+      );
+
+      // React Router history fallback for non-API GET/HEAD requests
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api')) {
+          next();
+          return;
+        }
+        // Let genuinely missing static asset files (e.g. .js, .css, .png) 404 instead of serving HTML
+        if (STATIC_ASSET_EXT_REGEX.test(req.path)) {
+          res.status(404).end();
+          return;
+        }
+        res.setHeader('Cache-Control', 'no-cache');
+        res.sendFile(indexHtmlPath, (err) => {
+          if (err) next(err);
+        });
+      });
+    }
+  }
+
+  // Centralized error handler
   app.use(createErrorHandler(isProduction));
 
   return app;
